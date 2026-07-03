@@ -11,25 +11,31 @@
 
 <style>
 :root {
-  --black: #0a0a0a;
-  --off-black: #111111;
-  --dark: #161616;
-  --border: #252525;
-  --red: #c0392b;
-  --red-bright: #e74c3c;
-  --red-glow: rgba(192,57,43,0.12);
-  --white: #f5f0eb;
-  --white-dim: #b8b0a8;
-  --white-muted: #5c5850;
-  --gold: #c9a96e;
-  --gold-dim: rgba(201,169,110,0.12);
+  --navy: #0F1C2E;
+  --navy-deep: #0A1420;
+  --navy-card: #14243A;
+  --navy-light: #1A2E4A;
+  --border: #22344E;
+  --blue: #4A90D9;
+  --blue-light: #6EAEE8;
+  --blue-pale: #C8D8F0;
+  --blue-glow: rgba(74,144,217,0.14);
+  --gold: #F5C242;
+  --gold-dark: #D9A82E;
+  --gold-dim: rgba(245,194,66,0.12);
+  --red: #E24B4A;
+  --red-dark: #A32D2D;
+  --red-glow: rgba(226,75,74,0.12);
+  --white: #F2F6FB;
+  --white-dim: #A8BAD0;
+  --white-muted: #5E7290;
 }
 
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 
 body {
-  background: var(--black);
+  background: var(--navy);
   color: var(--white);
   font-family: 'DM Sans', sans-serif;
   font-weight: 300;
@@ -37,12 +43,11 @@ body {
   overflow-x: hidden;
 }
 
-/* GRAIN */
 body::after {
   content:'';
   position:fixed;
   inset:0;
-  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
   pointer-events:none;
   z-index:999;
 }
@@ -54,31 +59,14 @@ body::after {
   transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1);
 }
 .reveal.visible { opacity:1; transform:translateY(0); }
-.reveal-delay-1 { transition-delay: 0.1s; }
-.reveal-delay-2 { transition-delay: 0.2s; }
-.reveal-delay-3 { transition-delay: 0.35s; }
-.reveal-delay-4 { transition-delay: 0.5s; }
-.reveal-left {
-  opacity:0;
-  transform:translateX(-40px);
-  transition: opacity 0.9s cubic-bezier(0.16,1,0.3,1), transform 0.9s cubic-bezier(0.16,1,0.3,1);
-}
-.reveal-left.visible { opacity:1; transform:translateX(0); }
-.reveal-scale {
-  opacity:0;
-  transform:scale(0.94);
-  transition: opacity 0.7s ease, transform 0.7s ease;
-}
-.reveal-scale.visible { opacity:1; transform:scale(1); }
-
-/* PARALLAX */
-.parallax-bg {
-  will-change: transform;
-}
+.reveal-delay-1 { transition-delay: 0.12s; }
+.reveal-delay-2 { transition-delay: 0.24s; }
+.reveal-delay-3 { transition-delay: 0.38s; }
+.reveal-delay-4 { transition-delay: 0.52s; }
 
 /* LAYOUT */
 .container { max-width: 760px; margin:0 auto; padding:0 28px; }
-.container-wide { max-width: 980px; margin:0 auto; padding:0 28px; }
+.container-wide { max-width: 1000px; margin:0 auto; padding:0 28px; }
 
 /* ====== HERO ====== */
 .hero {
@@ -86,23 +74,54 @@ body::after {
   display:flex;
   flex-direction:column;
   justify-content:center;
-  padding: 120px 0 80px;
+  padding: 110px 0 80px;
   position:relative;
   overflow:hidden;
 }
 
 .hero-glow {
   position:absolute;
-  top:-120px; left:-180px;
-  width:700px; height:700px;
-  background:radial-gradient(circle, rgba(192,57,43,0.07) 0%, transparent 65%);
+  top:-140px; right:-200px;
+  width:750px; height:750px;
+  background:radial-gradient(circle, var(--blue-glow) 0%, transparent 62%);
   pointer-events:none;
-  animation: glowPulse 6s ease-in-out infinite;
+  animation: glowPulse 7s ease-in-out infinite;
+}
+
+.hero-glow-2 {
+  position:absolute;
+  bottom:-200px; left:-220px;
+  width:600px; height:600px;
+  background:radial-gradient(circle, rgba(245,194,66,0.05) 0%, transparent 60%);
+  pointer-events:none;
+  animation: glowPulse 9s ease-in-out infinite reverse;
 }
 
 @keyframes glowPulse {
-  0%,100% { opacity:0.6; transform:scale(1); }
-  50% { opacity:1; transform:scale(1.08); }
+  0%,100% { opacity:0.55; transform:scale(1); }
+  50% { opacity:1; transform:scale(1.07); }
+}
+
+/* linhas decorativas animadas */
+.hero-lines {
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  opacity:0.5;
+}
+.hero-lines span {
+  position:absolute;
+  width:1px;
+  background:linear-gradient(to bottom, transparent, var(--blue-glow), transparent);
+  animation: lineFloat 8s ease-in-out infinite;
+}
+.hero-lines span:nth-child(1){left:18%;top:0;height:100%;animation-delay:0s}
+.hero-lines span:nth-child(2){left:52%;top:0;height:100%;animation-delay:2s}
+.hero-lines span:nth-child(3){left:84%;top:0;height:100%;animation-delay:4s}
+
+@keyframes lineFloat {
+  0%,100%{opacity:0.2}
+  50%{opacity:0.7}
 }
 
 .hero-counter-strip {
@@ -113,12 +132,11 @@ body::after {
   padding-left:24px;
 }
 
-.hero-stat { }
 .hero-stat-num {
   font-family:'Bebas Neue',sans-serif;
   font-size:38px;
   line-height:1;
-  color:var(--red-bright);
+  color:var(--red);
   letter-spacing:0.02em;
 }
 .hero-stat-label {
@@ -134,13 +152,13 @@ body::after {
   font-weight:500;
   letter-spacing:0.22em;
   text-transform:uppercase;
-  color:var(--red-bright);
+  color:var(--blue-light);
   margin-bottom:24px;
   display:flex;
   align-items:center;
   gap:10px;
 }
-.eyebrow::before { content:''; display:block; width:28px; height:1px; background:var(--red-bright); }
+.eyebrow::before { content:''; display:block; width:28px; height:1px; background:var(--blue-light); }
 
 h1.hero-headline {
   font-family:'Bebas Neue',sans-serif;
@@ -150,7 +168,7 @@ h1.hero-headline {
   margin-bottom:30px;
 }
 h1.hero-headline .acc {
-  color:var(--red-bright);
+  color:var(--blue-light);
   font-family:'Instrument Serif',serif;
   font-style:italic;
   font-size:clamp(62px,10vw,104px);
@@ -166,8 +184,8 @@ h1.hero-headline .acc {
 
 .btn {
   display:inline-block;
-  background:var(--red);
-  color:var(--white);
+  background:var(--gold);
+  color:var(--navy-deep);
   font-family:'DM Sans',sans-serif;
   font-weight:500;
   font-size:14px;
@@ -176,9 +194,8 @@ h1.hero-headline .acc {
   padding:18px 40px;
   text-decoration:none;
   transition:background 0.2s, transform 0.15s, box-shadow 0.2s;
-  position:relative;
 }
-.btn:hover { background:var(--red-bright); transform:translateY(-2px); box-shadow:0 8px 32px rgba(192,57,43,0.3); }
+.btn:hover { background:#FFD25E; transform:translateY(-2px); box-shadow:0 10px 36px rgba(245,194,66,0.3); }
 .btn::after { content:'→'; margin-left:10px; display:inline-block; transition:transform 0.2s; }
 .btn:hover::after { transform:translateX(5px); }
 
@@ -215,15 +232,16 @@ h1.hero-headline .acc {
   transform:translateY(-50%);
   font-family:'Bebas Neue',sans-serif;
   font-size:clamp(120px,18vw,220px);
-  color:rgba(192,57,43,0.04);
+  color:rgba(226,75,74,0.045);
   letter-spacing:0.02em;
   pointer-events:none;
   user-select:none;
   white-space:nowrap;
+  will-change:transform;
 }
 
 .narrativa-titulo { margin-bottom:52px; }
-.narrativa-titulo .vermelho { color:var(--red-bright); }
+.narrativa-titulo .vermelho { color:var(--red); }
 
 .narrativa-corpo {
   border-left:2px solid var(--red);
@@ -233,11 +251,7 @@ h1.hero-headline .acc {
   gap:28px;
 }
 
-.narrativa-corpo p {
-  font-size:18px;
-  line-height:1.78;
-  color:var(--white-dim);
-}
+.narrativa-corpo p { font-size:18px; line-height:1.78; color:var(--white-dim); }
 .narrativa-corpo p strong { color:var(--white); font-weight:400; }
 
 .narrativa-corpo .linha-final {
@@ -250,17 +264,79 @@ h1.hero-headline .acc {
 .narrativa-corpo .linha-cnpj {
   font-family:'Bebas Neue',sans-serif;
   font-size:clamp(36px,5vw,54px);
-  color:var(--red-bright);
+  color:var(--red);
   letter-spacing:0.05em;
   line-height:1;
   padding-top:4px;
 }
 
-/* ====== CHART SECTION ====== */
-.chart-section {
-  padding:0 0 100px;
-  position:relative;
+/* ====== FUNIL ====== */
+.funil-section { padding:0 0 100px; }
+
+.funil-visual {
+  margin-top:56px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
 }
+
+.funil-stage {
+  position:relative;
+  height:72px;
+  display:flex;
+  align-items:center;
+  overflow:hidden;
+}
+
+.funil-bar {
+  position:absolute;
+  left:0; top:0; bottom:0;
+  background:var(--navy-card);
+  border:1px solid var(--border);
+  border-left:3px solid var(--blue);
+  width:0;
+  transition:width 1.2s cubic-bezier(0.16,1,0.3,1);
+  display:flex;
+  align-items:center;
+}
+
+.funil-stage.perda .funil-bar { border-left-color:var(--red); }
+.funil-stage.final .funil-bar { border-left-color:var(--red); background:rgba(226,75,74,0.08); }
+
+.funil-content {
+  position:relative;
+  z-index:2;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  width:100%;
+  padding:0 28px;
+}
+
+.funil-nome { font-size:15px; color:var(--white); font-weight:400; }
+.funil-detalhe { font-size:12px; color:var(--white-muted); margin-top:1px; }
+
+.funil-num {
+  font-family:'Bebas Neue',sans-serif;
+  font-size:32px;
+  color:var(--blue-light);
+  letter-spacing:0.02em;
+}
+.funil-stage.perda .funil-num,
+.funil-stage.final .funil-num { color:var(--red); }
+
+.funil-legenda {
+  margin-top:28px;
+  font-family:'Instrument Serif',serif;
+  font-style:italic;
+  font-size:18px;
+  color:var(--white-dim);
+  text-align:center;
+}
+.funil-legenda strong { color:var(--red); font-style:normal; font-family:'DM Sans',sans-serif; font-weight:400; }
+
+/* ====== CHARTS GRID ====== */
+.chart-section { padding:100px 0; background:var(--navy-deep); border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
 
 .charts-grid {
   display:grid;
@@ -270,13 +346,12 @@ h1.hero-headline .acc {
 }
 
 .chart-card {
-  background:var(--dark);
+  background:var(--navy-card);
   border:1px solid var(--border);
   padding:32px 28px;
   position:relative;
   overflow:hidden;
 }
-
 .chart-card::before {
   content:'';
   position:absolute;
@@ -284,65 +359,79 @@ h1.hero-headline .acc {
   height:2px;
   background:linear-gradient(to right, var(--red), transparent);
 }
+.chart-card.azul::before { background:linear-gradient(to right, var(--blue), transparent); }
 
-.chart-card-label {
-  font-size:10px;
-  letter-spacing:0.2em;
-  text-transform:uppercase;
-  color:var(--white-muted);
-  margin-bottom:8px;
-}
+.chart-card-label { font-size:10px; letter-spacing:0.2em; text-transform:uppercase; color:var(--white-muted); margin-bottom:8px; }
+.chart-card-title { font-size:15px; font-weight:400; color:var(--white); margin-bottom:24px; line-height:1.4; }
+.chart-wrapper { position:relative; width:100%; }
 
-.chart-card-title {
-  font-size:15px;
-  font-weight:400;
-  color:var(--white);
-  margin-bottom:24px;
-  line-height:1.4;
-}
+/* ====== TIMELINE RECUPERAÇÃO ====== */
+.timeline-section { padding:100px 0; }
 
-.chart-wrapper {
+.timeline-chart-box {
+  background:var(--navy-card);
+  border:1px solid var(--border);
+  padding:44px 40px;
+  margin-top:52px;
   position:relative;
-  width:100%;
+}
+.timeline-chart-box::before {
+  content:'';
+  position:absolute;
+  top:0; left:0; right:0;
+  height:2px;
+  background:linear-gradient(to right, var(--blue), var(--gold));
 }
 
-/* ====== COUNTER ANIMATED ====== */
+.timeline-etapas {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;
+  margin-top:36px;
+}
+
+.etapa {
+  border-top:2px solid var(--border);
+  padding-top:16px;
+  position:relative;
+  transition:border-color 0.3s;
+}
+.etapa::before {
+  content:'';
+  position:absolute;
+  top:-5px; left:0;
+  width:8px; height:8px;
+  border-radius:50%;
+  background:var(--blue);
+}
+.etapa:hover { border-color:var(--blue); }
+
+.etapa-semana { font-family:'Bebas Neue',sans-serif; font-size:13px; letter-spacing:0.15em; color:var(--blue-light); margin-bottom:6px; }
+.etapa-titulo { font-size:14px; font-weight:500; color:var(--white); margin-bottom:4px; }
+.etapa-desc { font-size:12px; color:var(--white-muted); line-height:1.5; }
+
+/* ====== CONTADORES ====== */
 .big-counter-section {
   padding:80px 0;
-  background:var(--off-black, #111);
+  background:var(--navy-deep);
   border-top:1px solid var(--border);
   border-bottom:1px solid var(--border);
 }
 
-.counters-row {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:0;
-}
+.counters-row { display:grid; grid-template-columns:repeat(3,1fr); }
 
-.counter-item {
-  padding:40px 32px;
-  border-right:1px solid var(--border);
-  position:relative;
-}
+.counter-item { padding:40px 32px; border-right:1px solid var(--border); }
 .counter-item:last-child { border-right:none; }
 
 .counter-num {
   font-family:'Bebas Neue',sans-serif;
   font-size:clamp(52px,7vw,80px);
   line-height:1;
-  color:var(--red-bright);
+  color:var(--red);
   letter-spacing:0.02em;
   display:block;
 }
-
-.counter-desc {
-  font-size:14px;
-  color:var(--white-dim);
-  margin-top:10px;
-  line-height:1.5;
-  max-width:200px;
-}
+.counter-desc { font-size:14px; color:var(--white-dim); margin-top:10px; line-height:1.5; max-width:210px; }
 
 /* ====== SINTOMAS ====== */
 .sintomas { padding:100px 0; }
@@ -353,147 +442,83 @@ h1.hero-headline .acc {
   gap:1px;
   background:var(--border);
   border:1px solid var(--border);
-  margin-top:48px;
+  margin-top:52px;
 }
 
 .sintoma-card {
-  background:var(--black);
+  background:var(--navy);
   padding:36px 32px;
   transition:background 0.25s;
   position:relative;
   overflow:hidden;
 }
-.sintoma-card:hover { background:var(--dark); }
-
+.sintoma-card:hover { background:var(--navy-card); }
 .sintoma-card::after {
   content:'';
   position:absolute;
   bottom:0; left:0;
   width:0; height:2px;
-  background:var(--red);
+  background:var(--blue);
   transition:width 0.4s ease;
 }
 .sintoma-card:hover::after { width:100%; }
 
-.sintoma-num {
-  font-family:'Bebas Neue',sans-serif;
-  font-size:11px;
-  letter-spacing:0.22em;
-  color:var(--red);
-  display:block;
-  margin-bottom:14px;
-}
-
-.sintoma-titulo {
-  font-size:16px;
-  font-weight:400;
-  color:var(--white);
-  line-height:1.4;
-  margin-bottom:10px;
-}
-
-.sintoma-desc {
-  font-size:13px;
-  color:var(--white-muted);
-  line-height:1.65;
-}
+.sintoma-num { font-family:'Bebas Neue',sans-serif; font-size:11px; letter-spacing:0.22em; color:var(--blue-light); display:block; margin-bottom:14px; }
+.sintoma-titulo { font-size:16px; font-weight:400; color:var(--white); line-height:1.4; margin-bottom:10px; }
+.sintoma-desc { font-size:13px; color:var(--white-muted); line-height:1.65; }
 
 /* ====== VIRADA ====== */
 .virada { padding:100px 0; position:relative; }
-
 .virada::before {
   content:'';
   position:absolute;
   right:-60px; top:50%;
   transform:translateY(-50%);
-  width:500px; height:500px;
-  background:radial-gradient(circle, var(--red-glow) 0%, transparent 65%);
+  width:520px; height:520px;
+  background:radial-gradient(circle, var(--blue-glow) 0%, transparent 62%);
   pointer-events:none;
 }
 
 .virada-bloco {
-  background:var(--dark);
+  background:var(--navy-card);
   border:1px solid var(--border);
-  border-left:3px solid var(--red);
+  border-left:3px solid var(--blue);
   padding:56px 52px;
   position:relative;
 }
-
 .virada-bloco::before {
   content:'';
   position:absolute;
   top:0; left:0; right:0;
   height:1px;
-  background:linear-gradient(to right, var(--red), transparent);
+  background:linear-gradient(to right, var(--blue), transparent);
 }
 
-.virada-titulo {
-  font-family:'Bebas Neue',sans-serif;
-  font-size:clamp(34px,5vw,52px);
-  line-height:1;
-  margin-bottom:36px;
-  letter-spacing:0.01em;
-}
-
+.virada-titulo { font-family:'Bebas Neue',sans-serif; font-size:clamp(34px,5vw,52px); line-height:1; margin-bottom:36px; }
 .virada-corpo { display:flex; flex-direction:column; gap:20px; }
 .virada-corpo p { font-size:17px; color:var(--white-dim); line-height:1.75; }
-.virada-corpo .destaque {
-  font-family:'Instrument Serif',serif;
-  font-style:italic;
-  font-size:20px;
-  color:var(--white);
-}
-.virada-corpo .conclusao {
-  font-size:16px;
-  color:var(--gold);
-  padding-top:12px;
-  border-top:1px solid var(--border);
-}
+.virada-corpo .destaque { font-family:'Instrument Serif',serif; font-style:italic; font-size:20px; color:var(--white); }
+.virada-corpo .conclusao { font-size:16px; color:var(--gold); padding-top:12px; border-top:1px solid var(--border); }
 
 /* ====== SOLUÇÃO ====== */
-.solucao { padding:100px 0; background:var(--off-black, #111); }
+.solucao { padding:100px 0; background:var(--navy-deep); border-top:1px solid var(--border); }
 
-.solucao-sub {
-  font-size:17px;
-  color:var(--white-dim);
-  max-width:580px;
-  margin-top:16px;
-}
+.solucao-sub { font-size:17px; color:var(--white-dim); max-width:580px; margin-top:16px; }
 
-.modulos {
-  display:flex;
-  flex-direction:column;
-  gap:1px;
-  background:var(--border);
-  border:1px solid var(--border);
-  margin-top:56px;
-}
+.modulos { display:flex; flex-direction:column; gap:1px; background:var(--border); border:1px solid var(--border); margin-top:56px; }
 
-.modulo {
-  background:var(--off-black, #111);
-  display:grid;
-  grid-template-columns:72px 1fr;
-  transition:background 0.2s;
-}
-.modulo:hover { background:var(--dark); }
+.modulo { background:var(--navy-deep); display:grid; grid-template-columns:72px 1fr; transition:background 0.2s; }
+.modulo:hover { background:var(--navy-card); }
 
 .modulo-num-col {
-  background:var(--dark);
+  background:var(--navy-card);
   display:flex;
   align-items:flex-start;
   justify-content:center;
   padding:36px 0 0;
   border-right:1px solid var(--border);
 }
-
-.modulo-num {
-  font-family:'Bebas Neue',sans-serif;
-  font-size:12px;
-  letter-spacing:0.2em;
-  color:var(--red);
-  writing-mode:vertical-rl;
-  transform:rotate(180deg);
-}
+.modulo-num { font-family:'Bebas Neue',sans-serif; font-size:12px; letter-spacing:0.2em; color:var(--blue-light); writing-mode:vertical-rl; transform:rotate(180deg); }
 
 .modulo-corpo { padding:32px 36px; }
 .modulo-titulo { font-size:18px; font-weight:500; color:var(--white); margin-bottom:12px; }
@@ -508,20 +533,15 @@ h1.hero-headline .acc {
   text-transform:uppercase;
   transition:border-color 0.2s, color 0.2s;
 }
-.modulo:hover .tag { border-color:#333; color:var(--white-dim); }
+.modulo:hover .tag { border-color:var(--blue); color:var(--blue-pale); }
 
 /* ====== MATERIAIS ====== */
 .materiais { padding:80px 0; }
 
-.materiais-grid {
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:16px;
-  margin-top:40px;
-}
+.materiais-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; margin-top:40px; }
 
 .material-item {
-  background:var(--dark);
+  background:var(--navy-card);
   border:1px solid var(--border);
   padding:28px;
   display:flex;
@@ -529,13 +549,13 @@ h1.hero-headline .acc {
   align-items:flex-start;
   transition:border-color 0.2s, transform 0.2s;
 }
-.material-item:hover { border-color:var(--red); transform:translateY(-3px); }
+.material-item:hover { border-color:var(--gold); transform:translateY(-3px); }
 .mat-icon { font-size:22px; flex-shrink:0; margin-top:2px; }
 .mat-info h4 { font-size:15px; font-weight:500; margin-bottom:5px; }
 .mat-info p { font-size:13px; color:var(--white-muted); line-height:1.55; }
 
 /* ====== PARA QUEM ====== */
-.para-quem { padding:100px 0; background:var(--off-black,#111); }
+.para-quem { padding:100px 0; background:var(--navy-deep); border-top:1px solid var(--border); }
 
 .pq-intro {
   font-family:'Instrument Serif',serif;
@@ -561,13 +581,7 @@ h1.hero-headline .acc {
 .pq-col.nao h3 { color:var(--white-muted); }
 
 .pq-lista { list-style:none; display:flex; flex-direction:column; gap:14px; }
-.pq-lista li {
-  font-size:15px;
-  color:var(--white-dim);
-  padding-left:22px;
-  position:relative;
-  line-height:1.5;
-}
+.pq-lista li { font-size:15px; color:var(--white-dim); padding-left:22px; position:relative; line-height:1.5; }
 .pq-col.sim .pq-lista li::before { content:'✓'; position:absolute; left:0; color:var(--gold); font-size:13px; top:1px; }
 .pq-col.nao .pq-lista li::before { content:'×'; position:absolute; left:0; color:var(--white-muted); font-size:15px; top:0; line-height:1.4; }
 
@@ -577,14 +591,8 @@ h1.hero-headline .acc {
 .criador-bloco { display:grid; grid-template-columns:1fr 2fr; gap:64px; align-items:start; }
 .criador-meta { position:sticky; top:40px; }
 .criador-label { font-size:10px; letter-spacing:0.25em; text-transform:uppercase; color:var(--white-muted); margin-bottom:14px; }
-.criador-cargo {
-  font-family:'Bebas Neue',sans-serif;
-  font-size:30px;
-  line-height:1.1;
-  margin-bottom:8px;
-  letter-spacing:0.02em;
-}
-.criador-anos { font-size:13px; color:var(--red-bright); letter-spacing:0.05em; }
+.criador-cargo { font-family:'Bebas Neue',sans-serif; font-size:30px; line-height:1.1; margin-bottom:8px; letter-spacing:0.02em; }
+.criador-anos { font-size:13px; color:var(--blue-light); letter-spacing:0.05em; }
 
 .criador-texto { display:flex; flex-direction:column; gap:22px; }
 .criador-texto p { font-size:17px; color:var(--white-dim); line-height:1.78; }
@@ -592,30 +600,19 @@ h1.hero-headline .acc {
 .criador-texto .final { font-family:'Instrument Serif',serif; font-size:19px; color:var(--white); }
 
 /* ====== PREÇO ====== */
-.preco {
-  padding:100px 0;
-  background:var(--dark);
-  position:relative;
-  overflow:hidden;
-}
+.preco { padding:100px 0; background:var(--navy-deep); border-top:1px solid var(--border); position:relative; overflow:hidden; }
 .preco::before {
   content:'';
   position:absolute;
   inset:0;
-  background:radial-gradient(ellipse at center bottom, rgba(192,57,43,0.07) 0%, transparent 55%);
+  background:radial-gradient(ellipse at center bottom, var(--blue-glow) 0%, transparent 52%);
 }
 
 .preco-bloco { max-width:560px; margin:0 auto; text-align:center; position:relative; }
-
-.preco-titulo {
-  font-family:'Bebas Neue',sans-serif;
-  font-size:clamp(40px,6vw,64px);
-  line-height:1;
-  margin-bottom:48px;
-}
+.preco-titulo { font-family:'Bebas Neue',sans-serif; font-size:clamp(40px,6vw,64px); line-height:1; margin-bottom:48px; }
 
 .preco-box {
-  background:var(--off-black, #111);
+  background:var(--navy-card);
   border:1px solid var(--border);
   padding:52px 44px;
   margin-bottom:24px;
@@ -626,24 +623,18 @@ h1.hero-headline .acc {
   position:absolute;
   top:0; left:50%; transform:translateX(-50%);
   width:55%; height:1px;
-  background:linear-gradient(to right, transparent, var(--red), transparent);
+  background:linear-gradient(to right, transparent, var(--gold), transparent);
 }
 
 .preco-label { font-size:11px; letter-spacing:0.25em; text-transform:uppercase; color:var(--white-muted); margin-bottom:18px; }
-.preco-valor {
-  font-family:'Bebas Neue',sans-serif;
-  font-size:84px;
-  line-height:1;
-  margin-bottom:4px;
-  letter-spacing:0.02em;
-}
+.preco-valor { font-family:'Bebas Neue',sans-serif; font-size:84px; line-height:1; margin-bottom:4px; letter-spacing:0.02em; color:var(--white); }
 .preco-prefix { font-size:30px; vertical-align:top; margin-top:14px; display:inline-block; color:var(--white-dim); }
 .preco-desc { font-size:14px; color:var(--white-muted); margin-bottom:36px; }
 .preco-box .btn { width:100%; text-align:center; font-size:14px; padding:20px; }
 
 .garantia {
   background:var(--gold-dim);
-  border:1px solid rgba(201,169,110,0.18);
+  border:1px solid rgba(245,194,66,0.2);
   padding:20px 24px;
   display:flex;
   gap:16px;
@@ -655,26 +646,11 @@ h1.hero-headline .acc {
 .garantia-texto { font-size:14px; color:var(--white-dim); line-height:1.6; }
 .garantia-texto strong { color:var(--gold); font-weight:400; }
 
-.preco-urgencia {
-  font-family:'Instrument Serif',serif;
-  font-style:italic;
-  font-size:17px;
-  color:var(--white-dim);
-  line-height:1.7;
-}
-.preco-urgencia strong {
-  color:var(--white);
-  font-style:normal;
-  font-family:'DM Sans',sans-serif;
-  font-weight:400;
-}
+.preco-urgencia { font-family:'Instrument Serif',serif; font-style:italic; font-size:17px; color:var(--white-dim); line-height:1.7; }
+.preco-urgencia strong { color:var(--white); font-style:normal; font-family:'DM Sans',sans-serif; font-weight:400; }
 
 /* ====== FOOTER ====== */
-footer {
-  padding:32px 0;
-  border-top:1px solid var(--border);
-  text-align:center;
-}
+footer { padding:32px 0; border-top:1px solid var(--border); text-align:center; }
 footer p { font-size:12px; color:var(--white-muted); letter-spacing:0.05em; }
 
 /* HERO ANIM */
@@ -699,7 +675,10 @@ footer p { font-size:12px; color:var(--white-muted); letter-spacing:0.05em; }
   .modulo-num-col{writing-mode:horizontal-tb;padding:16px 24px;border-right:none;border-bottom:1px solid var(--border)}
   .modulo-num{writing-mode:horizontal-tb;transform:none}
   .virada-bloco{padding:36px 28px}
-  .hero-counter-strip{gap:28px}
+  .hero-counter-strip{gap:24px;flex-wrap:wrap}
+  .timeline-etapas{grid-template-columns:1fr 1fr}
+  .funil-num{font-size:24px}
+  .funil-content{padding:0 18px}
 }
 </style>
 </head>
@@ -708,17 +687,19 @@ footer p { font-size:12px; color:var(--white-muted); letter-spacing:0.05em; }
 <!-- HERO -->
 <section class="hero">
   <div class="hero-glow"></div>
+  <div class="hero-glow-2"></div>
+  <div class="hero-lines"><span></span><span></span><span></span></div>
   <div class="container">
     <div class="hero-counter-strip ha1">
-      <div class="hero-stat">
+      <div>
         <span class="hero-stat-num" id="hc1">0</span>
         <p class="hero-stat-label">leads sem resposta/mês</p>
       </div>
-      <div class="hero-stat">
+      <div>
         <span class="hero-stat-num" id="hc2">0</span>
         <p class="hero-stat-label">matrículas perdidas</p>
       </div>
-      <div class="hero-stat">
+      <div>
         <span class="hero-stat-num" id="hc3">R$ 0</span>
         <p class="hero-stat-label">receita que não entrou</p>
       </div>
@@ -776,6 +757,64 @@ footer p { font-size:12px; color:var(--white-muted); letter-spacing:0.05em; }
   </div>
 </section>
 
+<!-- FUNIL -->
+<section class="funil-section">
+  <div class="container">
+    <p class="section-label reveal">Onde os leads morrem</p>
+    <h2 class="section-title reveal reveal-delay-1">O funil de uma escola<br>sem processo</h2>
+
+    <div class="funil-visual" id="funil">
+      <div class="funil-stage" data-width="100">
+        <div class="funil-bar"></div>
+        <div class="funil-content">
+          <div>
+            <p class="funil-nome">Pessoas interessadas</p>
+            <p class="funil-detalhe">Perguntaram preço, chamaram no direct, visitaram</p>
+          </div>
+          <span class="funil-num" data-target="40">0</span>
+        </div>
+      </div>
+
+      <div class="funil-stage perda" data-width="55">
+        <div class="funil-bar"></div>
+        <div class="funil-content">
+          <div>
+            <p class="funil-nome">Receberam resposta adequada</p>
+            <p class="funil-detalhe">Sem script, metade das conversas já morre aqui</p>
+          </div>
+          <span class="funil-num" data-target="22">0</span>
+        </div>
+      </div>
+
+      <div class="funil-stage perda" data-width="22">
+        <div class="funil-bar"></div>
+        <div class="funil-content">
+          <div>
+            <p class="funil-nome">Receberam follow-up</p>
+            <p class="funil-detalhe">"Vou pensar" sem acompanhamento = lead perdido</p>
+          </div>
+          <span class="funil-num" data-target="9">0</span>
+        </div>
+      </div>
+
+      <div class="funil-stage final" data-width="8">
+        <div class="funil-bar"></div>
+        <div class="funil-content">
+          <div>
+            <p class="funil-nome">Viraram matrícula</p>
+            <p class="funil-detalhe">Menos de 8% de aproveitamento</p>
+          </div>
+          <span class="funil-num" data-target="3">0</span>
+        </div>
+      </div>
+    </div>
+
+    <p class="funil-legenda reveal reveal-delay-2">
+      De 40 interessados, <strong>37 foram embora</strong> — não por falta de demanda, por falta de processo.
+    </p>
+  </div>
+</section>
+
 <!-- GRÁFICOS -->
 <section class="chart-section">
   <div class="container-wide">
@@ -784,13 +823,12 @@ footer p { font-size:12px; color:var(--white-muted); letter-spacing:0.05em; }
       <h2 class="section-title reveal reveal-delay-1">O ciclo de queda<br>sem processo comercial</h2>
     </div>
 
-    <div class="charts-grid" style="margin-top:52px;">
-
+    <div class="charts-grid">
       <div class="chart-card reveal reveal-delay-1">
         <p class="chart-card-label">Alunos ativos</p>
         <p class="chart-card-title">Queda progressiva sem retenção ativa</p>
         <div class="chart-wrapper" style="height:200px">
-          <canvas id="chartAlunos" role="img" aria-label="Gráfico de queda de alunos ao longo de 8 meses sem processo comercial">Queda de alunos: 80, 74, 65, 58, 49, 40, 31, 22.</canvas>
+          <canvas id="chartAlunos" role="img" aria-label="Gráfico de queda de alunos ao longo de 8 meses">Queda de alunos: 80 a 22 em 8 meses.</canvas>
         </div>
       </div>
 
@@ -798,15 +836,15 @@ footer p { font-size:12px; color:var(--white-muted); letter-spacing:0.05em; }
         <p class="chart-card-label">Caixa mensal (R$)</p>
         <p class="chart-card-title">Receita que sangra mês a mês</p>
         <div class="chart-wrapper" style="height:200px">
-          <canvas id="chartCaixa" role="img" aria-label="Gráfico de queda de receita ao longo de 8 meses">Receita mensal caindo de R$18.000 até R$5.000.</canvas>
+          <canvas id="chartCaixa" role="img" aria-label="Gráfico de queda de receita ao longo de 8 meses">Receita caindo de R$18.000 para R$5.000.</canvas>
         </div>
       </div>
 
-      <div class="chart-card reveal reveal-delay-2">
+      <div class="chart-card azul reveal reveal-delay-2">
         <p class="chart-card-label">Leads convertidos (%)</p>
-        <p class="chart-card-title">Taxa de conversão sem follow-up estruturado</p>
+        <p class="chart-card-title">Conversão: com processo vs. sem processo</p>
         <div class="chart-wrapper" style="height:200px">
-          <canvas id="chartConversao" role="img" aria-label="Comparativo de taxa de conversão com e sem processo">Com processo: 32%. Sem processo: 7%.</canvas>
+          <canvas id="chartConversao" role="img" aria-label="Comparativo de conversão com e sem processo">Com processo: 32%. Sem: 7%.</canvas>
         </div>
       </div>
 
@@ -814,10 +852,9 @@ footer p { font-size:12px; color:var(--white-muted); letter-spacing:0.05em; }
         <p class="chart-card-label">Motivo de fechamento</p>
         <p class="chart-card-title">Por que escolas baixam o CNPJ</p>
         <div class="chart-wrapper" style="height:200px">
-          <canvas id="chartMotivo" role="img" aria-label="Gráfico de pizza com motivos de fechamento de escolas">Sem processo comercial: 58%. Falta de capital: 22%. Outros: 20%.</canvas>
+          <canvas id="chartMotivo" role="img" aria-label="Motivos de fechamento de escolas">Sem processo: 58%. Capital: 22%. Outros: 20%.</canvas>
         </div>
       </div>
-
     </div>
   </div>
 </section>
@@ -827,17 +864,15 @@ footer p { font-size:12px; color:var(--white-muted); letter-spacing:0.05em; }
   <div class="container-wide">
     <div class="counters-row">
       <div class="counter-item reveal">
-        <span class="counter-num" data-target="73">0</span>
+        <span class="counter-num" data-target="73" data-suffix="%">0</span>
         <p class="counter-desc">das escolas sem processo comercial fecham nos primeiros 2 anos</p>
-        <span style="font-size:11px;color:var(--red-bright);letter-spacing:0.1em">%</span>
       </div>
       <div class="counter-item reveal reveal-delay-1">
-        <span class="counter-num" data-target="8">0</span>
-        <p class="counter-desc">leads por mês perdidos em média por falta de follow-up estruturado</p>
-        <span style="font-size:11px;color:var(--red-bright);letter-spacing:0.1em">por semana</span>
+        <span class="counter-num" data-target="8" data-suffix="/sem">0</span>
+        <p class="counter-desc">leads perdidos por semana, em média, por falta de follow-up estruturado</p>
       </div>
       <div class="counter-item reveal reveal-delay-2">
-        <span class="counter-num" data-prefix="R$ " data-target="4700" data-suffix="">R$ 0</span>
+        <span class="counter-num" data-prefix="R$ " data-target="4700">R$ 0</span>
         <p class="counter-desc">em matrículas que não acontecem por mês — só por falta de script de abordagem</p>
       </div>
     </div>
@@ -852,44 +887,37 @@ footer p { font-size:12px; color:var(--white-muted); letter-spacing:0.05em; }
       <h2 class="section-title reveal reveal-delay-1">Você reconhece<br>algum disso?</h2>
     </div>
 
-    <div class="sintomas-grid" style="margin-top:52px;">
-
+    <div class="sintomas-grid">
       <div class="sintoma-card reveal">
         <span class="sintoma-num">— 01</span>
         <p class="sintoma-titulo">Você manda o preço e reza para ele voltar.</p>
         <p class="sintoma-desc">O lead não retorna. Não há follow-up. A oportunidade se perde — e você nem sabe quantas vezes isso aconteceu este mês.</p>
       </div>
-
       <div class="sintoma-card reveal reveal-delay-1">
         <span class="sintoma-num">— 02</span>
         <p class="sintoma-titulo">Você tem seguidores. Não tem matrículas.</p>
         <p class="sintoma-desc">A pessoa curte os posts, acompanha os stories, mas nunca manda mensagem. Você não sabe como abordar sem parecer invasivo.</p>
       </div>
-
       <div class="sintoma-card reveal reveal-delay-1">
         <span class="sintoma-num">— 03</span>
         <p class="sintoma-titulo">"Tá caro" — e você congela.</p>
         <p class="sintoma-desc">Essas duas palavras travam a venda. Você não sabe o que responder. A conversa morre ali. A matrícula vai embora.</p>
       </div>
-
       <div class="sintoma-card reveal reveal-delay-2">
         <span class="sintoma-num">— 04</span>
         <p class="sintoma-titulo">Quando a indicação seca, o caixa seca junto.</p>
         <p class="sintoma-desc">Não há processo ativo de captação. Quando o fluxo espontâneo cai, a escola fica paralisada sem saber por onde começar.</p>
       </div>
-
       <div class="sintoma-card reveal reveal-delay-2">
         <span class="sintoma-num">— 05</span>
         <p class="sintoma-titulo">O aluno começa a faltar. Você só percebe quando ele foi embora.</p>
         <p class="sintoma-desc">O churn começa nas faltas — e sem protocolo de retenção, a receita sangra enquanto você ainda acredita que o aluno vai voltar.</p>
       </div>
-
-      <div class="sintoma-card reveal reveal-delay-3" style="background:var(--dark)">
+      <div class="sintoma-card reveal reveal-delay-3" style="background:var(--navy-card)">
         <span class="sintoma-num" style="color:var(--white-muted)">— 06</span>
         <p class="sintoma-titulo" style="font-family:'Instrument Serif',serif;font-style:italic;color:var(--white-dim);font-size:17px">Não é a qualidade do seu ensino. Não é a sua cidade. Não é o mercado.</p>
         <p class="sintoma-desc" style="color:var(--white-muted)">É a ausência de um processo comercial. E isso tem solução.</p>
       </div>
-
     </div>
   </div>
 </section>
@@ -904,6 +932,43 @@ footer p { font-size:12px; color:var(--white-muted); letter-spacing:0.05em; }
         <p>É a ausência de um processo comercial simples — que qualquer pessoa do seu time consiga seguir.</p>
         <p class="destaque">Sem processo, cada conversa de venda é uma improvisação.<br>E improvisação não escala. Improvisação não matricula.</p>
         <p class="conclusao">Em 4 anos atendendo escolas de inglês, vi esse ciclo destruir negócios bons, com donos dedicados — que fecharam por falta de método, não por falta de vontade.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE RECUPERAÇÃO -->
+<section class="timeline-section">
+  <div class="container">
+    <p class="section-label reveal">O caminho de volta</p>
+    <h2 class="section-title reveal reveal-delay-1">O que acontece quando<br>o processo entra em campo</h2>
+
+    <div class="timeline-chart-box reveal reveal-delay-2">
+      <div class="chart-wrapper" style="height:240px">
+        <canvas id="chartRecuperacao" role="img" aria-label="Projeção de recuperação de matrículas em 8 semanas com o método">Matrículas por semana subindo de 0-1 para 3-4 em 8 semanas.</canvas>
+      </div>
+
+      <div class="timeline-etapas">
+        <div class="etapa">
+          <p class="etapa-semana">Semana 1</p>
+          <p class="etapa-titulo">Scripts no ar</p>
+          <p class="etapa-desc">Prospecção ativa começa com roteiros prontos</p>
+        </div>
+        <div class="etapa">
+          <p class="etapa-semana">Semana 2–3</p>
+          <p class="etapa-titulo">Follow-up rodando</p>
+          <p class="etapa-desc">Leads antigos reativados com a cadência de 5 mensagens</p>
+        </div>
+        <div class="etapa">
+          <p class="etapa-semana">Semana 4–6</p>
+          <p class="etapa-titulo">Objeções controladas</p>
+          <p class="etapa-desc">"Tá caro" deixa de matar a conversa</p>
+        </div>
+        <div class="etapa">
+          <p class="etapa-semana">Semana 7+</p>
+          <p class="etapa-titulo">Processo consolidado</p>
+          <p class="etapa-desc">Time inteiro seguindo o mesmo método</p>
+        </div>
       </div>
     </div>
   </div>
@@ -1065,7 +1130,7 @@ footer p { font-size:12px; color:var(--white-muted); letter-spacing:0.05em; }
 
 <script>
 // ======= SCROLL REVEAL =======
-const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-scale');
+const revealEls = document.querySelectorAll('.reveal');
 const observer = new IntersectionObserver((entries) => {
   entries.forEach(e => {
     if (e.isIntersecting) {
@@ -1082,28 +1147,29 @@ if (bgText) {
   window.addEventListener('scroll', () => {
     const section = bgText.closest('.narrativa');
     const rect = section.getBoundingClientRect();
-    const progress = -rect.top / (window.innerHeight);
+    const progress = -rect.top / window.innerHeight;
     bgText.style.transform = `translateY(calc(-50% + ${progress * 60}px))`;
   }, { passive: true });
 }
 
-// ======= HERO COUNTERS =======
-function animateHeroCounter(el, target, prefix, suffix, duration) {
+// ======= COUNTER HELPER =======
+function animateCounter(el, target, prefix, suffix, duration) {
   const start = performance.now();
-  const update = (now) => {
+  const tick = (now) => {
     const t = Math.min((now - start) / duration, 1);
     const eased = 1 - Math.pow(1 - t, 3);
     const val = Math.round(eased * target);
     el.textContent = (prefix || '') + val.toLocaleString('pt-BR') + (suffix || '');
-    if (t < 1) requestAnimationFrame(update);
+    if (t < 1) requestAnimationFrame(tick);
   };
-  requestAnimationFrame(update);
+  requestAnimationFrame(tick);
 }
 
+// ======= HERO COUNTERS =======
 setTimeout(() => {
-  animateHeroCounter(document.getElementById('hc1'), 23, '', '+', 1400);
-  setTimeout(() => animateHeroCounter(document.getElementById('hc2'), 6, '', '+', 1200), 200);
-  setTimeout(() => animateHeroCounter(document.getElementById('hc3'), 4700, 'R$ ', '', 1600), 400);
+  animateCounter(document.getElementById('hc1'), 23, '', '+', 1400);
+  setTimeout(() => animateCounter(document.getElementById('hc2'), 6, '', '+', 1200), 200);
+  setTimeout(() => animateCounter(document.getElementById('hc3'), 4700, 'R$ ', '', 1600), 400);
 }, 800);
 
 // ======= SCROLL COUNTERS =======
@@ -1112,37 +1178,54 @@ const counterObserver = new IntersectionObserver((entries) => {
   entries.forEach(e => {
     if (e.isIntersecting) {
       const el = e.target;
-      const target = parseInt(el.dataset.target);
-      const prefix = el.dataset.prefix || '';
-      const suffix = el.dataset.suffix !== undefined ? el.dataset.suffix : '';
-      const start = performance.now();
-      const dur = 1800;
-      const tick = (now) => {
-        const t = Math.min((now - start) / dur, 1);
-        const eased = 1 - Math.pow(1 - t, 4);
-        const val = Math.round(eased * target);
-        el.textContent = prefix + val.toLocaleString('pt-BR') + suffix;
-        if (t < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
+      animateCounter(el, parseInt(el.dataset.target), el.dataset.prefix || '', el.dataset.suffix || '', 1800);
       counterObserver.unobserve(el);
     }
   });
 }, { threshold: 0.4 });
 counterEls.forEach(el => counterObserver.observe(el));
 
+// ======= FUNIL ANIMADO =======
+const funil = document.getElementById('funil');
+if (funil) {
+  const funilObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const stages = funil.querySelectorAll('.funil-stage');
+        stages.forEach((stage, i) => {
+          setTimeout(() => {
+            stage.querySelector('.funil-bar').style.width = stage.dataset.width + '%';
+            const num = stage.querySelector('.funil-num');
+            animateCounter(num, parseInt(num.dataset.target), '', '', 1200);
+          }, i * 280);
+        });
+        funilObserver.unobserve(funil);
+      }
+    });
+  }, { threshold: 0.3 });
+  funilObserver.observe(funil);
+}
+
 // ======= CHARTS =======
+const gridColor = 'rgba(200,216,240,0.05)';
+const tickColor = '#5E7290';
+const fontCfg = { size: 11, family: "'DM Sans'" };
+const commonScales = {
+  x: { grid: { color: gridColor }, ticks: { color: tickColor, font: fontCfg } },
+  y: { grid: { color: gridColor }, ticks: { color: tickColor, font: fontCfg } }
+};
+
 const chartObserver = new IntersectionObserver((entries) => {
   entries.forEach(e => {
     if (e.isIntersecting && !e.target.dataset.drawn) {
       e.target.dataset.drawn = '1';
-      const id = e.target.id;
-      drawChart(id);
+      drawChart(e.target.id);
+      chartObserver.unobserve(e.target);
     }
   });
 }, { threshold: 0.3 });
 
-['chartAlunos','chartCaixa','chartConversao','chartMotivo'].forEach(id => {
+['chartAlunos','chartCaixa','chartConversao','chartMotivo','chartRecuperacao'].forEach(id => {
   const el = document.getElementById(id);
   if (el) chartObserver.observe(el);
 });
@@ -1150,20 +1233,16 @@ const chartObserver = new IntersectionObserver((entries) => {
 function drawChart(id) {
   const el = document.getElementById(id);
   if (!el) return;
-  el.parentElement.style.height = '200px';
 
-  const red = '#c0392b';
-  const redDim = 'rgba(192,57,43,0.15)';
-  const white = '#f5f0eb';
-  const muted = '#3a3835';
-  const gold = '#c9a96e';
-  const gridColor = 'rgba(255,255,255,0.04)';
-  const tickColor = '#5c5850';
-
-  const commonScales = {
-    x: { grid: { color: gridColor }, ticks: { color: tickColor, font: { size: 11, family: "'DM Sans'" } } },
-    y: { grid: { color: gridColor }, ticks: { color: tickColor, font: { size: 11, family: "'DM Sans'" } } }
-  };
+  const red = '#E24B4A';
+  const redDim = 'rgba(226,75,74,0.13)';
+  const redDark = '#7A2020';
+  const blue = '#4A90D9';
+  const blueDim = 'rgba(74,144,217,0.15)';
+  const blueLight = '#6EAEE8';
+  const gold = '#F5C242';
+  const navyBorder = '#0F1C2E';
+  const mutedSlice = '#22344E';
 
   if (id === 'chartAlunos') {
     new Chart(el, {
@@ -1171,7 +1250,6 @@ function drawChart(id) {
       data: {
         labels: ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago'],
         datasets: [{
-          label: 'Alunos ativos',
           data: [80, 74, 65, 58, 49, 40, 31, 22],
           borderColor: red,
           backgroundColor: redDim,
@@ -1179,15 +1257,14 @@ function drawChart(id) {
           tension: 0.4,
           pointBackgroundColor: red,
           pointRadius: 4,
-          pointHoverRadius: 6,
-          borderDash: undefined
+          pointHoverRadius: 6
         }]
       },
       options: {
         responsive: true, maintainAspectRatio: false,
         plugins: { legend: { display: false } },
         scales: commonScales,
-        animation: { duration: 1200, easing: 'easeOutQuart' }
+        animation: { duration: 1400, easing: 'easeOutQuart' }
       }
     });
   }
@@ -1198,9 +1275,8 @@ function drawChart(id) {
       data: {
         labels: ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago'],
         datasets: [{
-          label: 'Receita (R$)',
           data: [18000, 16500, 14800, 13200, 11000, 9200, 7100, 5000],
-          backgroundColor: [red, red, red, red, red, red, red, '#701a10'],
+          backgroundColor: ['#E24B4A','#D74644','#CB413E','#BF3C38','#B33732','#A7322C','#9B2D26','#7A2020'],
           borderRadius: 2
         }]
       },
@@ -1211,7 +1287,7 @@ function drawChart(id) {
           ...commonScales,
           y: { ...commonScales.y, ticks: { ...commonScales.y.ticks, callback: v => 'R$' + (v/1000).toFixed(0) + 'k' } }
         },
-        animation: { duration: 1200, easing: 'easeOutQuart' }
+        animation: { duration: 1400, easing: 'easeOutQuart' }
       }
     });
   }
@@ -1222,23 +1298,23 @@ function drawChart(id) {
       data: {
         labels: ['Sem processo', 'Com processo'],
         datasets: [{
-          label: 'Conversão (%)',
           data: [7, 32],
-          backgroundColor: ['#701a10', gold],
+          backgroundColor: [redDark, blue],
           borderRadius: 2
         }]
       },
       options: {
         indexAxis: 'y',
         responsive: true, maintainAspectRatio: false,
-        plugins: { legend: { display: false }, tooltip: {
-          callbacks: { label: ctx => ' ' + ctx.raw + '%' }
-        }},
+        plugins: {
+          legend: { display: false },
+          tooltip: { callbacks: { label: ctx => ' ' + ctx.raw + '%' } }
+        },
         scales: {
           x: { ...commonScales.x, max: 40, ticks: { ...commonScales.x.ticks, callback: v => v + '%' } },
           y: { ...commonScales.y }
         },
-        animation: { duration: 1200, easing: 'easeOutQuart' }
+        animation: { duration: 1400, easing: 'easeOutQuart' }
       }
     });
   }
@@ -1250,8 +1326,8 @@ function drawChart(id) {
         labels: ['Sem processo comercial', 'Falta de capital', 'Outros'],
         datasets: [{
           data: [58, 22, 20],
-          backgroundColor: [red, '#3a1a18', muted],
-          borderColor: '#0a0a0a',
+          backgroundColor: [red, '#3A5578', mutedSlice],
+          borderColor: navyBorder,
           borderWidth: 3,
           hoverOffset: 6
         }]
@@ -1263,10 +1339,60 @@ function drawChart(id) {
           legend: {
             display: true,
             position: 'bottom',
-            labels: { color: tickColor, font: { size: 11, family: "'DM Sans'" }, boxWidth: 10, padding: 14 }
+            labels: { color: tickColor, font: fontCfg, boxWidth: 10, padding: 14 }
           }
         },
-        animation: { duration: 1200, animateRotate: true }
+        animation: { duration: 1400, animateRotate: true }
+      }
+    });
+  }
+
+  if (id === 'chartRecuperacao') {
+    new Chart(el, {
+      type: 'line',
+      data: {
+        labels: ['Sem 1','Sem 2','Sem 3','Sem 4','Sem 5','Sem 6','Sem 7','Sem 8'],
+        datasets: [
+          {
+            label: 'Com Método EC',
+            data: [1, 1, 2, 2, 3, 3, 4, 4],
+            borderColor: blue,
+            backgroundColor: blueDim,
+            fill: true,
+            tension: 0.4,
+            pointBackgroundColor: gold,
+            pointBorderColor: blue,
+            pointRadius: 5,
+            pointHoverRadius: 7
+          },
+          {
+            label: 'Sem processo',
+            data: [1, 0, 1, 0, 1, 1, 0, 1],
+            borderColor: '#3A5578',
+            borderDash: [6, 6],
+            fill: false,
+            tension: 0.3,
+            pointBackgroundColor: '#3A5578',
+            pointRadius: 3
+          }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            display: true,
+            position: 'top',
+            align: 'end',
+            labels: { color: tickColor, font: fontCfg, boxWidth: 10, padding: 16, usePointStyle: true }
+          },
+          tooltip: { callbacks: { label: ctx => ' ' + ctx.dataset.label + ': ' + ctx.raw + ' matrículas' } }
+        },
+        scales: {
+          ...commonScales,
+          y: { ...commonScales.y, min: 0, max: 5, ticks: { ...commonScales.y.ticks, stepSize: 1 } }
+        },
+        animation: { duration: 1600, easing: 'easeOutQuart' }
       }
     });
   }
