@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagnóstico Comercial | Método EC</title>
+<meta name="description" content="Descubra em 2 minutos onde sua escola de inglês está perdendo matrículas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<!-- PIXEL DA META: quando tiver o seu, cole o código do Pixel aqui. O formulário já dispara o evento "Lead" sozinho. -->
+
+<style>
+  :root {
+    --navy: #0F1C2E;
+    --navy-2: #16273F;
+    --navy-3: #1E3352;
+    --azul: #4A90D9;
+    --azul-claro: #6EAEE8;
+    --ouro: #F5C242;
+    --ouro-escuro: #E0AC2B;
+    --branco: #FFFFFF;
+    --texto-suave: #B8C7DB;
+    --vermelho: #E5484D;
+    --raio: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--navy); }
+  html, body { min-height: 100%; }
+  body {
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    background: radial-gradient(1200px 600px at 50% -10%, #1B3355 0%, var(--navy) 60%) no-repeat, var(--navy);
+    color: var(--branco);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .topo {
+    display: flex; align-items: center; justify-content: space-between;
+    max-width: 600px; margin: 0 auto; padding: 18px 20px 0;
+  }
+  .marca { font-weight: 700; letter-spacing: .04em; font-size: 14px; color: var(--texto-suave); }
+  .marca b { color: var(--ouro); }
+  .contador { font-size: 13px; color: var(--texto-suave); }
+  .progresso {
+    max-width: 560px; margin: 14px auto 0; height: 6px; border-radius: 99px;
+    background: rgba(255,255,255,.08); overflow: hidden; opacity: 0; transition: opacity .3s;
+  }
+  .progresso.ativo { opacity: 1; }
+  .progresso span {
+    display: block; height: 100%; width: 0;
+    background: linear-gradient(90deg, var(--azul), var(--azul-claro));
+    border-radius: 99px; transition: width .45s ease;
+  }
+  main { max-width: 600px; margin: 0 auto; padding: 28px 20px 60px; }
+  .tela { display: none; animation: entrar .45s ease both; }
+  .tela.ativa { display: block; }
+  @keyframes entrar { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+  h1, h2 { font-family: 'Playfair Display', Georgia, serif; line-height: 1.22; }
+  h1 { font-size: clamp(28px, 7vw, 40px); margin-bottom: 16px; }
+  h2 { font-size: clamp(22px, 5.6vw, 28px); margin-bottom: 22px; }
+  h1 em, h2 em { font-style: normal; color: var(--ouro); }
+  p.lead { color: var(--texto-suave); font-size: 17px; margin-bottom: 26px; }
+  .selo {
+    display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--azul-claro); background: rgba(74,144,217,.12); border: 1px solid rgba(74,144,217,.3);
+    padding: 6px 12px; border-radius: 99px; margin-bottom: 18px;
+  }
+  .beneficios { list-style: none; margin: 0 0 30px; display: grid; gap: 10px; }
+  .beneficios li { display: flex; gap: 10px; align-items: flex-start; color: #DCE6F2; }
+  .beneficios li::before {
+    content: ""; flex: 0 0 8px; height: 8px; margin-top: 9px; border-radius: 50%; background: var(--ouro);
+  }
+
+  .botao {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; padding: 17px 22px; border: 0; border-radius: var(--raio);
+    background: var(--ouro); color: var(--navy); font: 700 17px 'Inter', system-ui, sans-serif;
+    cursor: pointer; text-decoration: none; transition: transform .15s, background .2s, box-shadow .2s;
+    box-shadow: 0 10px 28px rgba(245,194,66,.22);
+  }
+  .botao:hover { background: var(--ouro-escuro); transform: translateY(-1px); }
+  .botao:disabled { opacity: .6; cursor: wait; transform: none; }
+  .nota { text-align: center; font-size: 13px; color: var(--texto-suave); margin-top: 12px; }
+
+  .opcoes { display: grid; gap: 12px; }
+  .opcao {
+    width: 100%; text-align: left; padding: 17px 18px; border-radius: var(--raio);
+    background: var(--navy-2); border: 1.5px solid rgba(255,255,255,.08); color: var(--branco);
+    font: 500 16px 'Inter', system-ui, sans-serif; cursor: pointer; display: flex; gap: 14px; align-items: center;
+    transition: border-color .2s, background .2s, transform .15s;
+  }
+  .opcao:hover { border-color: rgba(110,174,232,.55); background: var(--navy-3); }
+  .opcao .letra {
+    flex: 0 0 30px; height: 30px; border-radius: 8px; display: grid; place-items: center;
+    background: rgba(255,255,255,.06); font-size: 13px; font-weight: 700; color: var(--azul-claro);
+    transition: background .2s, color .2s;
+  }
+  .opcao.marcada { border-color: var(--ouro); background: rgba(245,194,66,.08); }
+  .opcao.marcada .letra { background: var(--ouro); color: var(--navy); }
+  .voltar {
+    margin-top: 22px; background: none; border: 0; color: var(--texto-suave);
+    font: 500 14px 'Inter', system-ui, sans-serif; cursor: pointer; padding: 6px 0;
+  }
+  .voltar:hover { color: var(--branco); }
+
+  .campo { margin-bottom: 16px; }
+  .campo label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 7px; color: #DCE6F2; }
+  .campo input {
+    width: 100%; padding: 15px 16px; border-radius: 12px; border: 1.5px solid rgba(255,255,255,.12);
+    background: var(--navy-2); color: var(--branco); font: 16px 'Inter', system-ui, sans-serif; outline: none;
+    transition: border-color .2s;
+  }
+  .campo input:focus { border-color: var(--azul-claro); }
+  .campo input.erro { border-color: var(--vermelho); }
+  .msg-erro { color: #FF8A8E; font-size: 13px; margin-top: 6px; display: none; }
+  .campo input.erro + .msg-erro { display: block; }
+  .privacidade { font-size: 12.5px; color: var(--texto-suave); margin: 4px 0 20px; }
+
+  .carregando { text-align: center; padding: 60px 0; }
+  .spinner {
+    width: 46px; height: 46px; margin: 0 auto 22px; border-radius: 50%;
+    border: 4px solid rgba(255,255,255,.1); border-top-color: var(--ouro); animation: girar 0.9s linear infinite;
+  }
+  @keyframes girar { to { transform: rotate(360deg); } }
+
+  .faixa-resultado {
+    border-radius: 18px; padding: 24px 22px; margin-bottom: 22px;
+    background: linear-gradient(160deg, var(--navy-3), var(--navy-2)); border: 1px solid rgba(255,255,255,.08);
+  }
+  .medidor { display: flex; gap: 6px; margin: 4px 0 18px; }
+  .medidor span { flex: 1; height: 8px; border-radius: 99px; background: rgba(255,255,255,.1); }
+  .medidor.n1 span:nth-child(-n+1),
+  .medidor.n2 span:nth-child(-n+2),
+  .medidor.n3 span:nth-child(-n+3) { background: var(--ouro); }
+  .rotulo-nivel { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ouro); }
+  .faixa-resultado p { color: #DCE6F2; margin-bottom: 12px; }
+  .faixa-resultado p:last-child { margin-bottom: 0; }
+  .bloco-perdas { margin: 0 0 24px; }
+  .bloco-perdas h3 { font-size: 16px; margin-bottom: 12px; }
+  .perdas { list-style: none; display: grid; gap: 10px; }
+  .perdas li {
+    display: flex; gap: 12px; align-items: flex-start; padding: 13px 14px; border-radius: 12px;
+    background: rgba(229,72,77,.08); border: 1px solid rgba(229,72,77,.25); color: #F3D6D7; font-size: 15px;
+  }
+  .perdas li::before {
+    content: "!"; flex: 0 0 22px; height: 22px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--vermelho); color: #fff; font-size: 13px; font-weight: 800; margin-top: 1px;
+  }
+  .ponte { color: #DCE6F2; margin-bottom: 22px; }
+  .ponte strong { color: var(--branco); }
+  .garantia { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; margin-top: 14px; font-size: 13px; color: var(--texto-suave); }
+  .rodape { text-align: center; font-size: 12px; color: rgba(184,199,219,.6); padding: 0 20px 30px; }
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="marca">MÉTODO <b>EC</b></div>
+  <div class="contador" id="contador"></div>
+</header>
+<div class="progresso" id="progresso"><span id="barra"></span></div>
+
+<main>
+  <!-- ABERTURA -->
+  <section class="tela ativa" id="tela-inicio">
+    <span class="selo">Diagnóstico gratuito</span>
+    <h1>Descubra em 2 minutos onde sua escola está <em>perdendo matrículas</em></h1>
+    <p class="lead">São 7 perguntas rápidas sobre como a sua escola atende quem pede informação. No final, você recebe um diagnóstico do seu comercial.</p>
+    <ul class="beneficios">
+      <li>Veja em que ponto os interessados estão desistindo</li>
+      <li>Entenda se o seu atendimento depende de improviso</li>
+      <li>Saiba o que ajustar primeiro para matricular mais</li>
+    </ul>
+    <button class="botao" id="comecar">Fazer meu diagnóstico</button>
+    <p class="nota">Leva menos de 2 minutos</p>
+  </section>
+
+  <!-- PERGUNTAS (montadas pelo script) -->
+  <section class="tela" id="tela-pergunta">
+    <h2 id="titulo-pergunta"></h2>
+    <div class="opcoes" id="opcoes"></div>
+    <button class="voltar" id="voltar">← Voltar</button>
+  </section>
+
+  <!-- CONTATO -->
+  <section class="tela" id="tela-contato">
+    <h2>Seu diagnóstico está pronto. <em>Para onde enviamos?</em></h2>
+    <form id="form-contato" novalidate>
+      <div class="campo">
+        <label for="nome">Seu nome</label>
+        <input id="nome" name="nome" type="text" autocomplete="name" placeholder="Como podemos te chamar?">
+        <div class="msg-erro">Digite o seu nome.</div>
+      </div>
+      <div class="campo">
+        <label for="email">Seu melhor e-mail</label>
+        <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="voce@suaescola.com.br">
+        <div class="msg-erro">Confira o e-mail digitado.</div>
+      </div>
+      <div class="campo">
+        <label for="whatsapp">WhatsApp com DDD</label>
+        <input id="whatsapp" name="whatsapp" type="tel" autocomplete="tel" inputmode="numeric" placeholder="(11) 98765-4321">
+        <div class="msg-erro">Digite um WhatsApp válido com DDD.</div>
+      </div>
+      <p class="privacidade">Seus dados ficam só conosco. Usamos para enviar o seu diagnóstico e conteúdos do Método EC, e você pode pedir para sair quando quiser.</p>
+      <button class="botao" type="submit" id="enviar">Ver meu diagnóstico</button>
+    </form>
+    <button class="voltar" id="voltar-contato">← Voltar</button>
+  </section>
+
+  <!-- CARREGANDO -->
+  <section class="tela" id="tela-carregando">
+    <div class="carregando">
+      <div class="spinner"></div>
+      <h2>Analisando suas respostas...</h2>
+    </div>
+  </section>
+
+  <!-- RESULTADO -->
+  <section class="tela" id="tela-resultado">
+    <span class="rotulo-nivel" id="rotulo-nivel"></span>
+    <h1 id="titulo-resultado"></h1>
+    <div class="faixa-resultado">
+      <div class="medidor" id="medidor"><span></span><span></span><span></span></div>
+      <div id="texto-resultado"></div>
+    </div>
+    <div class="bloco-perdas" id="bloco-perdas">
+      <h3>Onde a sua escola está perdendo matrículas</h3>
+      <ul class="perdas" id="lista-perdas"></ul>
+    </div>
+    <p class="ponte">O <strong>Método EC</strong> foi criado por quem tem escola de inglês há mais de quatro anos e passou exatamente por isso. São roteiros de conversa, respostas para as objeções mais comuns e sequências de follow-up prontas para usar já na próxima pessoa que pedir informação.</p>
+    <a class="botao" id="cta-vendas" href="#">Quero organizar meu comercial</a>
+    <div class="garantia"><span>Acesso imediato</span><span>Garantia de 15 dias</span></div>
+  </section>
+</main>
+
+<footer class="rodape">Método EC · Escola Cheia</footer>
+
+<script>
+/* =========================================================
+   CONFIGURAÇÃO: só mexa nestas duas linhas
+   ========================================================= */
+const URL_PLANILHA = "https://script.google.com/macros/s/AKfycbyb2u3pgYYJOkvHMuBeNG5OZQBAEGWxDCgn-oIZACKezc-OqDtDtvibluTfd6n8GM5w/exec";
+const URL_PAGINA_VENDAS = "https://jbdigitalvendas-coder.github.io/metodo-ec/";
+
+/* =========================================================
+   PERGUNTAS
+   p = pontos (quanto maior, maior a falta de método)
+   perda = frase que aparece no resultado quando a resposta indica falha
+   ========================================================= */
+const PERGUNTAS = [
+  {
+    id: "funcao",
+    titulo: "Qual é a sua função na escola?",
+    filtro: true,
+    opcoes: [
+      { t: "Sou dono(a) de uma escola independente", v: "independente" },
+      { t: "Sou franqueado(a)", v: "franqueado" },
+      { t: "Sou gestor(a) ou coordenador(a)", v: "gestor" },
+      { t: "Sou professor(a)", v: "professor" }
+    ]
+  },
+  {
+    id: "atendimento",
+    titulo: "Quando alguém pede informação sobre o curso, o que normalmente acontece?",
+    perda: "O interessado recebe o preço e fica sem um próximo passo claro.",
+    opcoes: [
+      { t: "Mando o valor e espero a pessoa responder", p: 3 },
+      { t: "Converso, tiro as dúvidas e depois vejo se ela volta", p: 2 },
+      { t: "Chamo para uma aula experimental ou uma visita", p: 1 },
+      { t: "Sigo um roteiro de atendimento definido", p: 0 }
+    ]
+  },
+  {
+    id: "responsavel",
+    titulo: "Quem cuida do atendimento comercial na sua escola?",
+    perda: "O comercial fica com quem tem um tempo sobrando, e não com quem tem um processo.",
+    opcoes: [
+      { t: "Eu mesmo(a), entre uma tarefa e outra", p: 3 },
+      { t: "A secretaria ou a recepção", p: 2 },
+      { t: "Um professor, quando tem tempo", p: 3 },
+      { t: "Uma pessoa dedicada só a isso", p: 0 }
+    ]
+  },
+  {
+    id: "conversao",
+    titulo: "De cada 10 pessoas que pedem informação, quantas viram alunos?",
+    perda: "A maior parte de quem procura a escola vai embora sem se matricular.",
+    opcoes: [
+      { t: "1 ou menos", p: 3 },
+      { t: "Entre 2 e 3", p: 2 },
+      { t: "4 ou mais", p: 0 },
+      { t: "Não sei dizer", p: 3, perda: "Ninguém mede quantos interessados viram alunos, então a perda fica invisível." }
+    ]
+  },
+  {
+    id: "vou_pensar",
+    titulo: "Quando o interessado diz \"vou pensar\", o que você faz?",
+    perda: "Quem diz \"vou pensar\" não recebe um retorno com data marcada e acaba esfriando.",
+    opcoes: [
+      { t: "Respeito e espero ele me procurar", p: 3 },
+      { t: "Mando uma mensagem depois de alguns dias, se eu lembrar", p: 2 },
+      { t: "Tenho uma sequência de retorno com datas definidas", p: 0 }
+    ]
+  },
+  {
+    id: "objecao_preco",
+    titulo: "Quando alguém diz que o curso está caro, como você costuma responder?",
+    perda: "A objeção de preço vira desconto ou silêncio, em vez de uma conversa sobre valor.",
+    opcoes: [
+      { t: "Ofereço desconto", p: 3 },
+      { t: "Explico que o valor é justo", p: 2 },
+      { t: "Fico sem saber muito o que dizer", p: 3 },
+      { t: "Tenho uma resposta preparada que já funciona", p: 0 }
+    ]
+  },
+  {
+    id: "roteiro",
+    titulo: "Hoje vocês usam mensagens prontas ou um roteiro para conversar com os interessados?",
+    perda: "Cada atendimento sai de um jeito, então o que funciona não se repete.",
+    opcoes: [
+      { t: "Não, cada atendimento é de um jeito", p: 3 },
+      { t: "Tenho algumas mensagens salvas, mas sem ordem", p: 2 },
+      { t: "Sim, temos um roteiro completo", p: 0 }
+    ]
+  }
+];
+
+/* =========================================================
+   RESULTADOS
+   ========================================================= */
+const RESULTADOS = {
+  improviso: {
+    nivel: 1,
+    rotulo: "Diagnóstico: escola sem processo comercial",
+    titulo: "Sua escola está vendendo no <em>improviso</em>",
+    texto: [
+      "Pelas suas respostas, o comercial da sua escola depende do dia, de quem atende e do tempo que sobra. Quem pede informação recebe o preço e fica sem próximo passo. Quem diz \"vou pensar\" não ouve mais falar de vocês.",
+      "Isso não é falta de esforço. É falta de método. E o resultado aparece todo mês: matrículas que estavam quase garantidas vão para a concorrência ou simplesmente desistem."
+    ]
+  },
+  esforco: {
+    nivel: 2,
+    rotulo: "Diagnóstico: esforço sem método",
+    titulo: "Sua escola se esforça, mas <em>perde gente no caminho</em>",
+    texto: [
+      "Você já faz mais do que muita escola: responde, conversa e às vezes volta a chamar. O problema é que cada atendimento sai de um jeito, e parte dos interessados esfria antes de decidir.",
+      "O esforço existe. O que falta é transformar esse esforço em processo, para que ele se repita com qualquer pessoa que atender e em qualquer mês do ano."
+    ]
+  },
+  base: {
+    nivel: 3,
+    rotulo: "Diagnóstico: escola com base, pronta para crescer",
+    titulo: "Sua escola tem base. <em>Falta estrutura para encher</em>",
+    texto: [
+      "Seu comercial já tem peças importantes funcionando, e isso coloca vocês à frente de boa parte do mercado.",
+      "O próximo passo é organizar tudo num processo que não dependa de você estar presente: a mensagem certa para cada perfil, respostas prontas para as objeções e um follow-up com datas. É isso que separa uma escola que vai bem de uma escola cheia."
+    ]
+  }
+};
+
+const FRASE_POR_FUNCAO = {
+  independente: "E como dono de escola independente, você acumula tudo: aula, gestão, financeiro e ainda o comercial, no tempo que sobra.",
+  franqueado: "E como franqueado, você conhece bem esse cenário: a marca traz o interessado, mas ninguém da franqueadora ensina como fazer ele se matricular.",
+  gestor: "E como gestor, você sabe que a meta de matrículas sempre chega, mas o método para bater essa meta nunca veio junto.",
+  professor: "Esse diagnóstico fica ainda mais útil nas mãos de quem decide na escola. Vale mostrar estas respostas para o dono ou para a coordenação."
+};
+
+/* =========================================================
+   FUNCIONAMENTO (não precisa mexer daqui para baixo)
+   ========================================================= */
+const respostas = {};
+let atual = 0;
+const TOTAL_ETAPAS = PERGUNTAS.length + 1;
+const $ = (id) => document.getElementById(id);
+
+function mostrarTela(id) {
+  document.querySelectorAll(".tela").forEach((t) => t.classList.remove("ativa"));
+  $(id).classList.add("ativa");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function atualizarProgresso(etapa) {
+  const prog = $("progresso");
+  if (etapa === null) { prog.classList.remove("ativo"); $("contador").textContent = ""; return; }
+  prog.classList.add("ativo");
+  $("barra").style.width = Math.round((etapa / TOTAL_ETAPAS) * 100) + "%";
+  $("contador").textContent = etapa <= PERGUNTAS.length ? `Pergunta ${etapa} de ${PERGUNTAS.length}` : "Última etapa";
+}
+
+function montarPergunta(i) {
+  const q = PERGUNTAS[i];
+  $("titulo-pergunta").textContent = q.titulo;
+  const box = $("opcoes");
+  box.innerHTML = "";
+  q.opcoes.forEach((op, idx) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "opcao" + (respostas[q.id] === idx ? " marcada" : "");
+    const letra = document.createElement("span");
+    letra.className = "letra";
+    letra.textContent = String.fromCharCode(65 + idx);
+    const txt = document.createElement("span");
+    txt.textContent = op.t;
+    b.append(letra, txt);
+    b.addEventListener("click", () => escolher(i, idx, b));
+    box.appendChild(b);
+  });
+  $("voltar").style.visibility = i === 0 ? "hidden" : "visible";
+  atualizarProgresso(i + 1);
+  mostrarTela("tela-pergunta");
+}
+
+let travado = false;
+function escolher(i, idx, botao) {
+  if (travado) return;
+  travado = true;
+  respostas[PERGUNTAS[i].id] = idx;
+  document.querySelectorAll(".opcao").forEach((o) => o.classList.remove("marcada"));
+  botao.classList.add("marcada");
+  setTimeout(() => {
+    travado = false;
+    if (i + 1 < PERGUNTAS.length) { atual = i + 1; montarPergunta(atual); }
+    else { atualizarProgresso(TOTAL_ETAPAS); mostrarTela("tela-contato"); }
+  }, 320);
+}
+
+function calcular() {
+  let pontos = 0;
+  const perdas = [];
+  PERGUNTAS.forEach((q) => {
+    if (q.filtro) return;
+    const op = q.opcoes[respostas[q.id]];
+    pontos += op.p;
+    if (op.p >= 2) perdas.push(op.perda || q.perda);
+  });
+  const chave = pontos >= 12 ? "improviso" : pontos >= 6 ? "esforco" : "base";
+  return { pontos, perdas, chave };
+}
+
+function mostrarResultado(r) {
+  const res = RESULTADOS[r.chave];
+  const funcao = PERGUNTAS[0].opcoes[respostas.funcao].v;
+  $("rotulo-nivel").textContent = res.rotulo;
+  $("titulo-resultado").innerHTML = res.titulo;
+  $("medidor").className = "medidor n" + (4 - res.nivel);
+  const box = $("texto-resultado");
+  box.innerHTML = "";
+  [...res.texto, FRASE_POR_FUNCAO[funcao]].forEach((frase) => {
+    const p = document.createElement("p");
+    p.textContent = frase;
+    box.appendChild(p);
+  });
+  const lista = $("lista-perdas");
+  lista.innerHTML = "";
+  r.perdas.forEach((frase) => {
+    const li = document.createElement("li");
+    li.textContent = frase;
+    lista.appendChild(li);
+  });
+  $("bloco-perdas").style.display = r.perdas.length ? "block" : "none";
+  $("cta-vendas").href = montarLinkVendas();
+  atualizarProgresso(null);
+  mostrarTela("tela-resultado");
+}
+
+function utms() {
+  const p = new URLSearchParams(location.search);
+  return {
+    utm_source: p.get("utm_source") || "",
+    utm_medium: p.get("utm_medium") || "",
+    utm_campaign: p.get("utm_campaign") || "",
+    utm_content: p.get("utm_content") || ""
+  };
+}
+
+function montarLinkVendas() {
+  const url = new URL(URL_PAGINA_VENDAS);
+  Object.entries(utms()).forEach(([k, v]) => { if (v) url.searchParams.set(k, v); });
+  url.searchParams.set("origem", "diagnostico");
+  return url.toString();
+}
+
+/* Máscara do WhatsApp */
+$("whatsapp").addEventListener("input", (e) => {
+  let d = e.target.value.replace(/\D/g, "").slice(0, 11);
+  let f = d;
+  if (d.length > 2) f = `(${d.slice(0, 2)}) ${d.slice(2)}`;
+  if (d.length > 7) f = `(${d.slice(0, 2)}) ${d.slice(2, d.length - 4)}-${d.slice(-4)}`;
+  e.target.value = f;
+});
+
+function validar() {
+  const nome = $("nome"), email = $("email"), zap = $("whatsapp");
+  const okNome = nome.value.trim().length >= 2;
+  const okEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim());
+  const digitos = zap.value.replace(/\D/g, "");
+  const okZap = digitos.length === 10 || digitos.length === 11;
+  nome.classList.toggle("erro", !okNome);
+  email.classList.toggle("erro", !okEmail);
+  zap.classList.toggle("erro", !okZap);
+  return okNome && okEmail && okZap;
+}
+
+["nome", "email", "whatsapp"].forEach((id) =>
+  $(id).addEventListener("input", () => $(id).classList.remove("erro"))
+);
+
+async function enviarParaPlanilha(r) {
+  const textoDa = (id) => {
+    const q = PERGUNTAS.find((x) => x.id === id);
+    return q.opcoes[respostas[id]].t;
+  };
+  const dados = {
+    nome: $("nome").value.trim(),
+    email: $("email").value.trim().toLowerCase(),
+    whatsapp: $("whatsapp").value.trim(),
+    funcao: textoDa("funcao"),
+    atendimento: textoDa("atendimento"),
+    responsavel: textoDa("responsavel"),
+    conversao: textoDa("conversao"),
+    vou_pensar: textoDa("vou_pensar"),
+    objecao_preco: textoDa("objecao_preco"),
+    roteiro: textoDa("roteiro"),
+    pontuacao: r.pontos,
+    diagnostico: RESULTADOS[r.chave].rotulo.replace("Diagnóstico: ", ""),
+    ...utms()
+  };
+  if (!URL_PLANILHA.startsWith("https://")) {
+    console.warn("Planilha ainda não conectada. Dados que seriam enviados:", dados);
+    return;
+  }
+  try {
+    await fetch(URL_PLANILHA, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(dados)
+    });
+  } catch (err) {
+    console.error("Não foi possível enviar para a planilha:", err);
+  }
+}
+
+$("comecar").addEventListener("click", () => { atual = 0; montarPergunta(0); });
+$("voltar").addEventListener("click", () => { if (atual > 0) { atual -= 1; montarPergunta(atual); } });
+$("voltar-contato").addEventListener("click", () => { atual = PERGUNTAS.length - 1; montarPergunta(atual); });
+
+$("form-contato").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (!validar()) return;
+  $("enviar").disabled = true;
+  const r = calcular();
+  atualizarProgresso(null);
+  mostrarTela("tela-carregando");
+  if (typeof window.fbq === "function") window.fbq("track", "Lead");
+  await Promise.all([enviarParaPlanilha(r), new Promise((ok) => setTimeout(ok, 1400))]);
+  mostrarResultado(r);
+  $("enviar").disabled = false;
+});
+</script>
+</body>
+</html>
